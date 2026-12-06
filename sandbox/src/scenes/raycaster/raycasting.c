@@ -72,7 +72,7 @@ static void init_line()
 	ecs_entity_add_component(&line_entity, COMPONENT_SPRITE);
 
 	vertex_buffer_2d_init(&ecs_entity_get_sprite(&line_entity)->vertex_buffer, line_vertices, sizeof(line_vertices), line_indices, sizeof(line_indices), true);
-	shader_init_from_file(&ecs_entity_get_sprite(&line_entity)->shader, "shaders/raycaster/line-vertex-shader.glsl", "shaders/raycaster/line-fragment-shader.glsl");
+	shader_init_from_file(&ecs_entity_get_sprite(&line_entity)->shader, "assets/shaders/raycaster/line-vertex-shader.glsl", "assets/shaders/raycaster/line-fragment-shader.glsl");
 }
 
 static void draw_line(float x, float start, float end, vec4s color)

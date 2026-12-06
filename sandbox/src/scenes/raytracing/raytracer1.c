@@ -77,7 +77,7 @@ static void init()
 	texture2d_map_add_from_bytes(&ecs_entity_get_sprite(&quad)->textures, "quad", WIDTH, HEIGHT, TEXTURE_FORMAT_RGB, texture_data);
 
 	vertex_buffer_2d_init(&ecs_entity_get_sprite(&quad)->vertex_buffer, quad_vertices, sizeof(quad_vertices), quad_indices, sizeof(quad_indices), true);
-	shader_init_from_file(&ecs_entity_get_sprite(&quad)->shader, "shaders/raytracing/quad-vertex-shader.glsl", "shaders/raytracing/quad-fragment-shader.glsl");
+	shader_init_from_file(&ecs_entity_get_sprite(&quad)->shader, "assets/shaders/raytracing/quad-vertex-shader.glsl", "assets/shaders/raytracing/quad-fragment-shader.glsl");
 }
 
 static void activate()

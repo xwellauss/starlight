@@ -1,6 +1,6 @@
 {
 	"name": "blocks",
-	"path": "textures/blocks.png",
+	"path": "assets/textures/blocks.png",
 	"layout": 0,
 	"width": 96,
 	"height": 32,

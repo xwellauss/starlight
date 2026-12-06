@@ -10,11 +10,11 @@
 #define WINDOW_TITLE "Starlight Sandbox"
 #define WINDOW_WIDTH 1280
 #define WINDOW_HEIGHT 720
-#define UI_FONT_FILE "fonts/monocraft.ttf"
+#define UI_FONT_FILE "assets/fonts/monocraft.ttf"
 
 int main()
 {
-	if(strlen(ASSETS_DIR) > 0) chdir(ASSETS_DIR);
+	if(strlen(APPDIR) > 0) chdir(APPDIR);
 
 	EngineConfig config = {0};
 	config.window_title = WINDOW_TITLE;

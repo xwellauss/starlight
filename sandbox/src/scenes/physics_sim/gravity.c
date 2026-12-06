@@ -84,7 +84,7 @@ void update_transform()
 
 static void init()
 {
-	model_load_from_file(&sphere_model, "3d-models/sphere.glb", FILE_GLTF);
+	model_load_from_file(&sphere_model, "assets/3d-models/sphere.glb", FILE_GLTF);
 
 	ecs_entity_init(&planet1_entity, "Planet1");
 	ecs_entity_add_component(&planet1_entity, COMPONENT_TRANSFORM);
@@ -98,7 +98,7 @@ static void init()
 	ecs_entity_get_physics(&planet1_entity)->mass = 10.0f;
 
 	vertex_buffer_3d_init(&ecs_entity_get_sprite(&planet1_entity)->vertex_buffer, sphere_model.vertex_data, sphere_model.vertex_count*sizeof(Vertex3D), sphere_model.index_data, sphere_model.index_count*sizeof(uint32_t), true);
-	shader_init_from_file(&ecs_entity_get_sprite(&planet1_entity)->shader, "shaders/physics_sim/planet-vertex-shader.glsl", "shaders/physics_sim/planet-fragment-shader.glsl");
+	shader_init_from_file(&ecs_entity_get_sprite(&planet1_entity)->shader, "assets/shaders/physics_sim/planet-vertex-shader.glsl", "assets/shaders/physics_sim/planet-fragment-shader.glsl");
 
 	ecs_entity_init(&planet2_entity, "Planet2");
 	ecs_entity_add_component(&planet2_entity, COMPONENT_TRANSFORM);
@@ -113,7 +113,7 @@ static void init()
 	ecs_entity_get_physics(&planet2_entity)->mass = 10.0f;
 
 	vertex_buffer_3d_init(&ecs_entity_get_sprite(&planet2_entity)->vertex_buffer, sphere_model.vertex_data, sphere_model.vertex_count*sizeof(Vertex3D), sphere_model.index_data, sphere_model.index_count*sizeof(uint32_t), true);
-	shader_init_from_file(&ecs_entity_get_sprite(&planet2_entity)->shader, "shaders/physics_sim/planet-vertex-shader.glsl", "shaders/physics_sim/planet-fragment-shader.glsl");
+	shader_init_from_file(&ecs_entity_get_sprite(&planet2_entity)->shader, "assets/shaders/physics_sim/planet-vertex-shader.glsl", "assets/shaders/physics_sim/planet-fragment-shader.glsl");
 
 
 

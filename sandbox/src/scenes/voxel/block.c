@@ -254,13 +254,13 @@ static void init()
 	ecs_entity_add_component(&chunk, COMPONENT_TRANSFORM);
 	ecs_entity_add_component(&chunk, COMPONENT_SPRITE);
 
-	texture_atlas_init(&blocks_texture_atlas, "blocks.json");
+	texture_atlas_init(&blocks_texture_atlas, "assets/blocks.json");
 
 	generate_map();
 
 	texture2d_map_add_from_file(&ecs_entity_get_sprite(&chunk)->textures, "block", blocks_texture_atlas.path);
 	vertex_buffer_3d_init(&ecs_entity_get_sprite(&chunk)->vertex_buffer, vertex_render_data, sizeof(Vertex3D)*arrlen(vertex_render_data), NULL, 0, false);
-	shader_init_from_file(&ecs_entity_get_sprite(&chunk)->shader, "shaders/voxel/block-vertex-shader.glsl", "shaders/voxel/block-fragment-shader.glsl");
+	shader_init_from_file(&ecs_entity_get_sprite(&chunk)->shader, "assets/shaders/voxel/block-vertex-shader.glsl", "assets/shaders/voxel/block-fragment-shader.glsl");
 
 	camera.position = (vec3s){{10.0f, 20.0f, 10.0f}};
 	camera.target = (vec3s){{0.0f, 0.0f, 0.0f}};

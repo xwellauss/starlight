@@ -1,6 +1,6 @@
 {
 	"name": "villan",
-	"path": "textures/villan.png",
+	"path": "assets/textures/villan.png",
 	"layout": 0,
 	"width": 384,
 	"height": 32,

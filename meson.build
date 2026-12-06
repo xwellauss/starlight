@@ -19,8 +19,8 @@ public_inc = include_directories('include')
 subdir('third-party')
 subdir('src')
 
-build_sandbox = get_option('build_sandbox')
+build_sandbox = get_option('build_sandbox').disable_auto_if(meson.is_subproject())
 
-if build_sandbox
+if build_sandbox.allowed()
   subdir('sandbox')
 endif

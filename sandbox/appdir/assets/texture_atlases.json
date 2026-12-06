@@ -2,7 +2,7 @@
 "texture_atlases": [
 	{
 		"name": "player",
-		"path": "textures/player.png",
+		"path": "assets/textures/player.png",
 		"default_atlas_region_name": "idle",
 		"type": 0,
 		"width": 192,
@@ -48,7 +48,7 @@
 	},
 	{
 		"name": "pingus",
-		"path": "textures/pingus.png",
+		"path": "assets/textures/pingus.png",
 		"default_atlas_region_name": "run",
 		"type": 0,
 		"width": 128,
@@ -67,7 +67,7 @@
 	},
 	{
 		"name": "skeleton",
-		"path": "textures/skeleton.png",
+		"path": "assets/textures/skeleton.png",
 		"default_atlas_region_name": "move-down",
 		"type": 1,
 		"width": 64,

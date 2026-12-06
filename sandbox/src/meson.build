@@ -20,7 +20,7 @@ sandbox_link_args = []
 sandbox_deps = [starlight_dep]
 
 if host_machine.system() == 'android'
-  android_c_args = ['-DASSETS_DIR=""']
+  android_c_args = ['-DAPPDIR="appdir/"']
   #android_link_args = ['-llog', '-landroid', '-u ANativeActivity_onCreate']
   android_link_args = []
   android_deps = [android_glue_dep]
@@ -31,22 +31,22 @@ elif host_machine.system() == 'emscripten'
   web_c_args = [
     '-pthread',
     '-sPROXY_POSIX_SOCKETS',
-    '-DASSETS_DIR="assets/"',
+    '-DAPPDIR="appdir/"',
   ]
   web_link_args = [
     '-sTOTAL_MEMORY=262144000',
     '-sALLOW_MEMORY_GROWTH=1',
     '-sPROXY_POSIX_SOCKETS',
-    '-sPROXY_TO_PTHREAD',
+    # '-sPROXY_TO_PTHREAD',
     '-lwebsocket.js',
-    '--embed-file=' + assets_dir +  '@/assets/',
-    '--shell-file=' + assets_dir + '/index.html',
+    '--embed-file=' + appdir +  '@/appdir/',
+    '--shell-file=' + appdir + '/index.html',
   ]
 
   sandbox_exe = executable('starlight_sandbox', sandbox_src, include_directories: sandbox_inc, c_args: sandbox_c_args + web_c_args, link_args: sandbox_link_args + web_link_args, dependencies: sandbox_deps, name_suffix: 'html')
 
 else
-  desktop_c_args = ['-DASSETS_DIR="assets/"']
+  desktop_c_args = ['-DAPPDIR="appdir/"']
   desktop_link_args = []
 
   sandbox_exe = executable('starlight_sandbox', sandbox_src, include_directories: sandbox_inc, c_args: sandbox_c_args + desktop_c_args, link_args: sandbox_link_args + desktop_link_args, dependencies: sandbox_deps)

@@ -34,7 +34,7 @@ static void init()
 	ecs_entity_init(&quad, "quad");
 	ecs_entity_add_component(&quad, COMPONENT_SPRITE);
 	vertex_buffer_2d_init(&ecs_entity_get_sprite(&quad)->vertex_buffer, quad_vertices, sizeof(quad_vertices), quad_indices, sizeof(quad_indices), true);
-	shader_init_from_file(&ecs_entity_get_sprite(&quad)->shader, "shaders/quad-vertex-shader.glsl", "shaders/quad-fragment-shader.glsl");
+	shader_init_from_file(&ecs_entity_get_sprite(&quad)->shader, "assets/shaders/quad-vertex-shader.glsl", "assets/shaders/quad-fragment-shader.glsl");
 
 }
 

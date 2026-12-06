@@ -12,7 +12,6 @@ class MyHandler(SimpleHTTPRequestHandler):
         self.send_header('Cross-Origin-Opener-Policy', 'same-origin')
         super().end_headers()
 
-# Define the server address and port
 HOST = '0.0.0.0'
 PORT = 8000
 

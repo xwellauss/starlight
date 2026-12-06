@@ -70,13 +70,13 @@ static void init_player()
 	ecs_entity_get_transform(&player)->position = (vec3s){0.0f, 0.0f, 0.1f};
 	ecs_entity_get_transform(&player)->scale = (vec3s){1.0f, 1.0f, 1.0f};
 
-	texture_atlas_init(&player_texture_atlas, "player.json");
+	texture_atlas_init(&player_texture_atlas, "assets/player.json");
 
 	player_current_sprite_name = player_texture_atlas.default_region_name;
 
 	texture2d_map_add_from_file(&ecs_entity_get_sprite(&player)->textures, "player", player_texture_atlas.path);
 	vertex_buffer_2d_init(&ecs_entity_get_sprite(&player)->vertex_buffer, player_quad, sizeof(player_quad), player_indices, sizeof(player_indices), true);
-	shader_init_from_file(&ecs_entity_get_sprite(&player)->shader, "shaders/play2d/player-vertex-shader.glsl", "shaders/play2d/player-fragment-shader.glsl");
+	shader_init_from_file(&ecs_entity_get_sprite(&player)->shader, "assets/shaders/play2d/player-vertex-shader.glsl", "assets/shaders/play2d/player-fragment-shader.glsl");
 }
 
 static void player_update_texcoords()
@@ -181,13 +181,13 @@ static void init_map()
 	ecs_entity_get_transform(&map)->position = (vec3s){0.0f, 0.0f, 0.0f};
 	ecs_entity_get_transform(&map)->scale = (vec3s){1.0f, 1.0f, 1.0f};
 	
-	texture_atlas_init(&map_texture_atlas, "blocks.json");
+	texture_atlas_init(&map_texture_atlas, "assets/blocks.json");
 
 	texture2d_map_add_from_file(&ecs_entity_get_sprite(&map)->textures, "map", map_texture_atlas.path);
 
 	fill_map();
 	vertex_buffer_2d_init(&ecs_entity_get_sprite(&map)->vertex_buffer, map_tiles, sizeof(map_tiles), map_indices, sizeof(map_indices), true);
-	shader_init_from_file(&ecs_entity_get_sprite(&map)->shader, "shaders/play2d/map-vertex-shader.glsl", "shaders/play2d/map-fragment-shader.glsl");
+	shader_init_from_file(&ecs_entity_get_sprite(&map)->shader, "assets/shaders/play2d/map-vertex-shader.glsl", "assets/shaders/play2d/map-fragment-shader.glsl");
 }
 
 static void draw_map()
