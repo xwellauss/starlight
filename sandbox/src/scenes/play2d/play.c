@@ -81,13 +81,11 @@ static void init_player()
 
 static void player_update_texcoords()
 {
-	AtlasRegion* current_sprite = shget(player_texture_atlas.atlas_region_map, player_current_sprite_name);
-
 	static int anim_tick = 0;
 	anim_tick++;
 
-	int anim_frame = texture_atlas_get_current_frame(&player_texture_atlas, current_sprite, anim_tick);
-	texture_atlas_get_frame_quad(player_quad, &player_texture_atlas, current_sprite, anim_frame);
+	int anim_frame = texture_atlas_get_tick_frame(&player_texture_atlas, player_current_sprite_name, anim_tick);
+	texture_atlas_get_frame_quad(player_quad, &player_texture_atlas, player_current_sprite_name, anim_frame);
 }
 
 static void draw_player()
@@ -140,18 +138,17 @@ static void fill_map()
 			float x2 = (float)((x+1) * current_tile_sprite->width * scale);
 			float y2 = (float)((y+1) * current_tile_sprite->height * scale);
 
-			AtlasUV uv_coords;
-			texture_atlas_get_uv(&uv_coords, &map_texture_atlas, current_tile_sprite);
-
 			map_tiles[y * MAP_SIZE_X + x] = (Vertex2DQuad)
 			{
 				{
-					{{{x2, y2}}, {{1.0f, 0.0f, 0.0f, 1.0f}}, {{uv_coords.x2, uv_coords.y2}}},
-					{{{x2, y1}}, {{1.0f, 0.0f, 0.0f, 1.0f}}, {{uv_coords.x2, uv_coords.y1}}},
-					{{{x1, y1}}, {{1.0f, 0.0f, 0.0f, 1.0f}}, {{uv_coords.x1, uv_coords.y1}}},
-					{{{x1, y2}}, {{1.0f, 0.0f, 0.0f, 1.0f}}, {{uv_coords.x1, uv_coords.y2}}},
+					{{{x2, y2}}, {{1.0f, 0.0f, 0.0f, 1.0f}}, {{0, 0}}},
+					{{{x2, y1}}, {{1.0f, 0.0f, 0.0f, 1.0f}}, {{0, 0}}},
+					{{{x1, y1}}, {{1.0f, 0.0f, 0.0f, 1.0f}}, {{0, 0}}},
+					{{{x1, y2}}, {{1.0f, 0.0f, 0.0f, 1.0f}}, {{0, 0}}},
 				}
 			};
+
+			texture_atlas_get_frame_quad(&map_tiles[y*MAP_SIZE_X+x], &map_texture_atlas, tile_sprite, 0);
 		}
 	}
 

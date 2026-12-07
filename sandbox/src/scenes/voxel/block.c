@@ -75,10 +75,8 @@ static void add_block(vec3s origin, float block_size, char* block_name, bool is_
 		3, 2, 6, 7, 3, 6     // Bottom face
 	};
 
-	AtlasRegion* atlas_region = shget(blocks_texture_atlas.atlas_region_map, block_name);
-
 	AtlasUV uv_coords;
-	texture_atlas_get_uv(&uv_coords, &blocks_texture_atlas, atlas_region);
+	texture_atlas_get_uv(&uv_coords, &blocks_texture_atlas, block_name, 0);
 
 	vec2s tex_coords[6];
 	tex_coords[0] = (vec2s){uv_coords.x2, uv_coords.y2};

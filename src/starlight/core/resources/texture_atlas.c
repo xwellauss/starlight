@@ -9,20 +9,19 @@ static void compute_frame_uv(AtlasUV* uv, TextureAtlas* texture_atlas, AtlasRegi
 {
 	if(texture_atlas->layout == ATLAS_LAYOUT_HORIZONTAL)
 	{
-		uv->x1 = (float)(frame * atlas_region->width)/texture_atlas->width;
-		uv->x2 = (float)((frame + 1) * atlas_region->width)/texture_atlas->width;
-		uv->y1 = (float)(atlas_region->y * atlas_region->height)/texture_atlas->height;
-		uv->y2 = (float)((atlas_region->y + 1) * atlas_region->height)/texture_atlas->height;
+		uv->x1 = (float)((frame+atlas_region->x) * atlas_region->width)/texture_atlas->width;
+		uv->x2 = (float)((frame+1+atlas_region->x) * atlas_region->width)/texture_atlas->width;
+		uv->y1 = 1.0f - (float)((atlas_region->y + 1) * atlas_region->height)/texture_atlas->height;
+		uv->y2 = 1.0f - (float)(atlas_region->y * atlas_region->height)/texture_atlas->height;
 	}
 	else if(texture_atlas->layout == ATLAS_LAYOUT_VERTICAL)
 	{
 		uv->x1 = (float)(atlas_region->x * atlas_region->width)/texture_atlas->width;
 		uv->x2 = (float)((atlas_region->x + 1) * atlas_region->width)/texture_atlas->width;
-		uv->y1 = (float)(frame * atlas_region->height)/texture_atlas->height;
-		uv->y2 = (float)((frame + 1) * atlas_region->height)/texture_atlas->height;
+		uv->y1 = (float)((frame+atlas_region->y) * atlas_region->height)/texture_atlas->height;
+		uv->y2 = (float)((frame+1+atlas_region->y) * atlas_region->height)/texture_atlas->height;
 	}
 }
-
 
 void texture_atlas_init(TextureAtlas* texture_atlas, const char* atlas_json_path)
 {
@@ -64,15 +63,16 @@ void texture_atlas_init(TextureAtlas* texture_atlas, const char* atlas_json_path
 	json_delete_object(json);
 }
 
-int texture_atlas_get_current_frame(TextureAtlas* texture_atlas, AtlasRegion* atlas_region, int tick)
+int texture_atlas_get_tick_frame(TextureAtlas* texture_atlas, const char* atlas_region_name, int tick)
 {
-	int start = texture_atlas->layout == ATLAS_LAYOUT_HORIZONTAL ? atlas_region->x : atlas_region->y;
+	AtlasRegion* atlas_region = shget(texture_atlas->atlas_region_map, atlas_region_name);
 
-	return start + ((tick/atlas_region->frame_speed) % atlas_region->frame_count);
+	return ((tick/atlas_region->frame_speed) % atlas_region->frame_count);
 }
 
-void texture_atlas_get_frame_quad(Vertex2DQuad* quad, TextureAtlas* texture_atlas, AtlasRegion* atlas_region, int frame)
+void texture_atlas_get_frame_quad(Vertex2DQuad* quad, TextureAtlas* texture_atlas, const char* atlas_region_name, int frame)
 {
+	AtlasRegion* atlas_region = shget(texture_atlas->atlas_region_map, atlas_region_name);
 	AtlasUV uv;
 	compute_frame_uv(&uv, texture_atlas, atlas_region, frame);
 
@@ -82,12 +82,11 @@ void texture_atlas_get_frame_quad(Vertex2DQuad* quad, TextureAtlas* texture_atla
 	quad->vertices[3].tex_coord = (vec2s){{uv.x1, uv.y2}};
 }
 
-
-void texture_atlas_get_frame_verts(Vertex2D vertex_render_data[], int start, TextureAtlas* texture_atlas, AtlasRegion* atlas_region, int frame)
+void texture_atlas_get_frame_verts(Vertex2D vertex_render_data[], int start, TextureAtlas* texture_atlas, const char* atlas_region_name, int frame)
 {
+	AtlasRegion* atlas_region = shget(texture_atlas->atlas_region_map, atlas_region_name);
 	AtlasUV uv;
 	compute_frame_uv(&uv, texture_atlas, atlas_region, frame);
-
 	
 	(vertex_render_data)[start + 0].tex_coord = (vec2s){{uv.x2, uv.y2}};
 	(vertex_render_data)[start + 1].tex_coord = (vec2s){{uv.x2, uv.y1}};
@@ -98,9 +97,9 @@ void texture_atlas_get_frame_verts(Vertex2D vertex_render_data[], int start, Tex
 	(vertex_render_data)[start + 5].tex_coord = (vec2s){{uv.x2, uv.y2}};
 }
 
-void texture_atlas_get_uv(AtlasUV* atlas_uv, TextureAtlas* texture_atlas, AtlasRegion* atlas_region)
+void texture_atlas_get_uv(AtlasUV* atlas_uv, TextureAtlas* texture_atlas, const char* atlas_region_name, int frame)
 {
-	int frame = texture_atlas->layout == ATLAS_LAYOUT_HORIZONTAL ? atlas_region->x : atlas_region->y;
+	AtlasRegion* atlas_region = shget(texture_atlas->atlas_region_map, atlas_region_name);
 	compute_frame_uv(atlas_uv, texture_atlas, atlas_region, frame);
 }
 

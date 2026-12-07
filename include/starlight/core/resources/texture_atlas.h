@@ -43,7 +43,7 @@ typedef struct
 void texture_atlas_init(TextureAtlas* texture_atlas, const char* atlas_json_path);
 void texture_atlas_destroy(TextureAtlas* texture_atlas);
 
-int texture_atlas_get_current_frame(TextureAtlas* texture_atlas, AtlasRegion* atlas_region, int tick);
-void texture_atlas_get_uv(AtlasUV* atlas_uv, TextureAtlas* texture_atlas, AtlasRegion* atlas_region);
-void texture_atlas_get_frame_verts(Vertex2D vertex_render_data[], int start, TextureAtlas* texture_atlas, AtlasRegion* atlas_region, int frame);
-void texture_atlas_get_frame_quad(Vertex2DQuad* quad, TextureAtlas* texture_atlas, AtlasRegion* atlas_region, int frame);
+int texture_atlas_get_tick_frame(TextureAtlas* texture_atlas, const char* atlas_region_name, int tick);
+void texture_atlas_get_uv(AtlasUV* atlas_uv, TextureAtlas* texture_atlas, const char* atlas_region_name, int frame);
+void texture_atlas_get_frame_verts(Vertex2D vertex_render_data[], int start, TextureAtlas* texture_atlas, const char* atlas_region_name, int frame);
+void texture_atlas_get_frame_quad(Vertex2DQuad* quad, TextureAtlas* texture_atlas, const char* atlas_region_name, int frame);

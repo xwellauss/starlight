@@ -30,7 +30,7 @@ if host_machine.system() == 'android'
 elif host_machine.system() == 'emscripten'
   web_c_args = [
     '-pthread',
-    '-sPROXY_POSIX_SOCKETS',
+    # '-sPROXY_POSIX_SOCKETS',
     '-DAPPDIR="appdir/"',
   ]
   web_link_args = [
