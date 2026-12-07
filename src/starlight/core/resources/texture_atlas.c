@@ -18,8 +18,8 @@ static void compute_frame_uv(AtlasUV* uv, TextureAtlas* texture_atlas, AtlasRegi
 	{
 		uv->x1 = (float)(atlas_region->x * atlas_region->width)/texture_atlas->width;
 		uv->x2 = (float)((atlas_region->x + 1) * atlas_region->width)/texture_atlas->width;
-		uv->y1 = (float)((frame+atlas_region->y) * atlas_region->height)/texture_atlas->height;
-		uv->y2 = (float)((frame+1+atlas_region->y) * atlas_region->height)/texture_atlas->height;
+		uv->y1 = 1.0f - (float)((frame+atlas_region->y) * atlas_region->height)/texture_atlas->height;
+		uv->y2 = 1.0f - (float)((frame+1+atlas_region->y) * atlas_region->height)/texture_atlas->height;
 	}
 }
 

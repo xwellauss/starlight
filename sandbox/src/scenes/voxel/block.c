@@ -46,6 +46,23 @@ static TextureAtlas blocks_texture_atlas;
 
 static Entity chunk;
 
+static void setup_camera()
+{
+	camera.position = (vec3s){{10.0f, 20.0f, 10.0f}};
+	camera.target = (vec3s){{0.0f, 0.0f, 0.0f}};
+	camera.up = (vec3s){{0.0f, 1.0f, 0.0f}};
+	camera.front = (vec3s){{0.0f, 0.0f, -1.0f}};
+	camera.speed = 5.0f;
+	camera.fov = glm_rad(45.0f);
+	camera.near_plane = 0.1f;
+	camera.far_plane = 1000.0f;
+	camera.mouse_sensitivity = 0.1f;
+	camera.pitch = 0.0f;
+	camera.yaw = -90.0f;
+	camera.camera_type =  CAMERA_WALK_AROUND | CAMERA_LOOK_AROUND;
+	camera_init(&camera);
+}
+
 //static void add_block(vec3s origin, float block_size, char* sprite_name, Vertex** vertex_data)
 static void add_block(vec3s origin, float block_size, char* block_name, bool is_transparent)
 {
@@ -260,25 +277,13 @@ static void init()
 	vertex_buffer_3d_init(&ecs_entity_get_sprite(&chunk)->vertex_buffer, vertex_render_data, sizeof(Vertex3D)*arrlen(vertex_render_data), NULL, 0, false);
 	shader_init_from_file(&ecs_entity_get_sprite(&chunk)->shader, "assets/shaders/voxel/block-vertex-shader.glsl", "assets/shaders/voxel/block-fragment-shader.glsl");
 
-	camera.position = (vec3s){{10.0f, 20.0f, 10.0f}};
-	camera.target = (vec3s){{0.0f, 0.0f, 0.0f}};
-	camera.up = (vec3s){{0.0f, 1.0f, 0.0f}};
-	camera.front = (vec3s){{0.0f, 0.0f, -1.0f}};
-	camera.speed = 5.0f;
-	camera.fov = glm_rad(45.0f);
-	camera.near_plane = 0.1f;
-	camera.far_plane = 1000.0f;
-	camera.mouse_sensitivity = 0.1f;
-	camera.pitch = 0.0f;
-	camera.yaw = -90.0f;
-	camera.camera_type =  CAMERA_WALK_AROUND | CAMERA_LOOK_AROUND;
-	init_camera(&camera);
+	setup_camera();
 }
 
 static void update()
 {
-	update_camera(&camera);
-	move_camera(&camera, input_state);
+	camera_update(&camera);
+	camera_move(&camera, input_state);
 }
 
 static void process_input()

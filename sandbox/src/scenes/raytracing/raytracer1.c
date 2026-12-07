@@ -48,7 +48,7 @@ static void generate_texture_data()
 {
 	for(int j = 0; j < HEIGHT; j++)
 	{
-		log_debug("Remaining: %d\n", HEIGHT-j-1);
+		// log_debug("Remaining: %d\n", HEIGHT-j-1);
 
 		for(int i = 0; i < WIDTH; i++)
 		{

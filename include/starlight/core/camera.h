@@ -35,6 +35,6 @@ typedef struct
 	enum CameraType camera_type;
 } Camera;
 
-void init_camera(Camera* camera);
-void update_camera(Camera* camera);
-void move_camera(Camera* camera, InputState input_state);
+void camera_init(Camera* camera);
+void camera_update(Camera* camera);
+void camera_move(Camera* camera, InputState input_state);

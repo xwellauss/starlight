@@ -32,6 +32,23 @@ static Model sphere_model;
 static Entity planet1_entity;
 static Entity planet2_entity;
 
+static void setup_camera()
+{
+	camera.position = (vec3s){{-10.0f, 0.0f, 20.0f}};
+	camera.target = (vec3s){{0.0f, 0.0f, 0.0f}};
+	camera.up = (vec3s){{0.0f, 1.0f, 0.0f}};
+	camera.front = (vec3s){{0.0f, 0.0f, -1.0f}};
+	camera.speed = 5.0f;
+	camera.fov = glm_rad(45.0f);
+	camera.near_plane = 0.1f;
+	camera.far_plane = 1000.0f;
+	camera.mouse_sensitivity = 0.1f;
+	camera.pitch = 0.0f;
+	camera.yaw = -90.0f;
+	camera.camera_type =  CAMERA_WALK_AROUND | CAMERA_LOOK_AROUND;
+	camera_init(&camera);
+}
+
 
 static void update_entity_transform(Entity* e)
 {
@@ -115,21 +132,7 @@ static void init()
 	vertex_buffer_3d_init(&ecs_entity_get_sprite(&planet2_entity)->vertex_buffer, sphere_model.vertex_data, sphere_model.vertex_count*sizeof(Vertex3D), sphere_model.index_data, sphere_model.index_count*sizeof(uint32_t), true);
 	shader_init_from_file(&ecs_entity_get_sprite(&planet2_entity)->shader, "assets/shaders/physics_sim/planet-vertex-shader.glsl", "assets/shaders/physics_sim/planet-fragment-shader.glsl");
 
-
-
-	camera.position = (vec3s){{-10.0f, 0.0f, 20.0f}};
-	camera.target = (vec3s){{0.0f, 0.0f, 0.0f}};
-	camera.up = (vec3s){{0.0f, 1.0f, 0.0f}};
-	camera.front = (vec3s){{0.0f, 0.0f, -1.0f}};
-	camera.speed = 5.0f;
-	camera.fov = glm_rad(45.0f);
-	camera.near_plane = 0.1f;
-	camera.far_plane = 1000.0f;
-	camera.mouse_sensitivity = 0.1f;
-	camera.pitch = 0.0f;
-	camera.yaw = -90.0f;
-	camera.camera_type =  CAMERA_WALK_AROUND | CAMERA_LOOK_AROUND;
-	init_camera(&camera);
+	setup_camera();
 }
 
 static void build_ui()
@@ -150,8 +153,9 @@ static void render()
 
 static void update()
 {
-	update_camera(&camera);
-	move_camera(&camera, input_state);
+	camera_update(&camera);
+	camera_move(&camera, input_state);
+
 	update_physics();
 	update_transform();
 }

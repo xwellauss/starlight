@@ -12,7 +12,7 @@ static bool first_mouse = true;
 
 static float window_width, window_height;
 
-void init_camera(Camera* camera)
+void camera_init(Camera* camera)
 {
 	window_width = (float)window_get_width();
 	window_height = (float)window_get_height();
@@ -24,7 +24,7 @@ void init_camera(Camera* camera)
 	camera->view_matrix = (mat4s)GLMS_MAT4_IDENTITY_INIT;	
 }
 
-void update_camera(Camera* camera)
+void camera_update(Camera* camera)
 {
 	camera->aspect_ratio = window_width/window_height;
 
@@ -33,7 +33,7 @@ void update_camera(Camera* camera)
 	camera->view_matrix = glms_lookat(camera->position, glms_vec3_add(camera->position, camera->front), camera->up);
 }
 
-void move_camera(Camera* camera, InputState input_state)
+void camera_move(Camera* camera, InputState input_state)
 {
 	float deltatime = engine_get_deltatime();
 	vec2s mouse_position = window_input_mouse_get_position();

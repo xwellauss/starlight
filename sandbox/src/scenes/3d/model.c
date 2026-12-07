@@ -33,6 +33,22 @@ static float light_intensity = 50.0f;
 static Camera camera;
 static InputState input_state;
 
+static void setup_camera()
+{
+	camera.position = (vec3s){{-10.0f, 0.0f, 20.0f}};
+	camera.target = (vec3s){{0.0f, 0.0f, 0.0f}};
+	camera.up = (vec3s){{0.0f, 1.0f, 0.0f}};
+	camera.front = (vec3s){{0.0f, 0.0f, -1.0f}};
+	camera.speed = 5.0f;
+	camera.fov = glm_rad(45.0f);
+	camera.near_plane = 0.1f;
+	camera.far_plane = 1000.0f;
+	camera.mouse_sensitivity = 0.1f;
+	camera.pitch = 0.0f;
+	camera.yaw = -90.0f;
+	camera.camera_type =  CAMERA_WALK_AROUND | CAMERA_LOOK_AROUND;
+	camera_init(&camera);
+}
 
 static void render_mesh_material(Material* material)
 {
@@ -179,20 +195,7 @@ static void init()
 	vertex_buffer_3d_init(&ecs_entity_get_sprite(&light_source)->vertex_buffer, light_model.vertex_data, light_model.vertex_count*sizeof(Vertex3D), light_model.index_data, light_model.index_count*sizeof(uint32_t), true);
 	shader_init_from_file(&ecs_entity_get_sprite(&light_source)->shader, "assets/shaders/3d/light-source-vertex-shader.glsl", "assets/shaders/3d/light-source-fragment-shader.glsl");
 
-
-	camera.position = (vec3s){{-10.0f, 0.0f, 20.0f}};
-	camera.target = (vec3s){{0.0f, 0.0f, 0.0f}};
-	camera.up = (vec3s){{0.0f, 1.0f, 0.0f}};
-	camera.front = (vec3s){{0.0f, 0.0f, -1.0f}};
-	camera.speed = 5.0f;
-	camera.fov = glm_rad(45.0f);
-	camera.near_plane = 0.1f;
-	camera.far_plane = 1000.0f;
-	camera.mouse_sensitivity = 0.1f;
-	camera.pitch = 0.0f;
-	camera.yaw = -90.0f;
-	camera.camera_type =  CAMERA_WALK_AROUND | CAMERA_LOOK_AROUND;
-	init_camera(&camera);
+	setup_camera();
 
 	renderer_set_bg_color(hex_to_rgba("#222222", 1.0f));
 }
@@ -217,8 +220,8 @@ static void render()
 
 static void update()
 {
-	update_camera(&camera);
-	move_camera(&camera, input_state);
+	camera_update(&camera);
+	camera_move(&camera, input_state);
 }
 
 static void process_input()

@@ -60,6 +60,23 @@ static TextureAtlas map_texture_atlas;
 static Vertex2DQuad map_tiles[MAP_TILE_COUNT];
 static uint32_t map_indices[MAP_TILE_COUNT * 6];
 
+static void setup_camera()
+{
+	camera.position = (vec3s){{0.0f, 0.0f, 10.0f}};
+	camera.target = (vec3s){{0.0f, 0.0f, 0.0f}};
+	camera.up = (vec3s){{0.0f, 1.0f, 0.0f}};
+	camera.speed = 5.0f;
+	camera.front = (vec3s){{0.0f, 0.0f, -1.0f}};
+	camera.fov = glm_rad(45.0f);
+	camera.near_plane = 0.1f;
+	camera.far_plane = 1000.0f;
+	camera.mouse_sensitivity = 0.1f;
+	camera.pitch = 0.0f;
+	camera.yaw = -90.0f;
+	camera.camera_type = CAMERA_NO_MOVE;
+	camera_init(&camera);
+}
+
 // Player
 static void init_player()
 {
@@ -210,24 +227,12 @@ static void init()
 	init_player();
 	init_map();
 
-	camera.position = (vec3s){{0.0f, 0.0f, 10.0f}};
-	camera.target = (vec3s){{0.0f, 0.0f, 0.0f}};
-	camera.up = (vec3s){{0.0f, 1.0f, 0.0f}};
-	camera.speed = 5.0f;
-	camera.front = (vec3s){{0.0f, 0.0f, -1.0f}};
-	camera.fov = glm_rad(45.0f);
-	camera.near_plane = 0.1f;
-	camera.far_plane = 1000.0f;
-	camera.mouse_sensitivity = 0.1f;
-	camera.pitch = 0.0f;
-	camera.yaw = -90.0f;
-	camera.camera_type = CAMERA_NO_MOVE;
-	init_camera(&camera);
+	setup_camera();
 }
 
 static void update()
 {
-	update_camera(&camera);
+	camera_update(&camera);
 
 	bool moving = input_state.left || input_state.right || input_state.forward || input_state.backward;
 	float deltatime = engine_get_deltatime();
@@ -260,7 +265,7 @@ static void update()
 		player_current_sprite_name = "move-right";
 	}
 
-	move_camera(&camera, input_state);
+	camera_move(&camera, input_state);
 
 	camera.position.x = pos->x;
 	camera.position.y = pos->y;
